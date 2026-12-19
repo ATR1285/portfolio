@@ -2,7 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
 import Magnetic from './motion/Magnetic';
-import TiltCard from './motion/TiltCard';
 import { useReducedMotion } from '../motion/useReducedMotion';
 
 export default function Hero() {
@@ -38,8 +37,8 @@ export default function Hero() {
       className="surface-dark data-grid-bg section-editorial"
       style={{
         position: 'relative',
-        paddingTop: 'clamp(60px, 9vw, 105px)',
-        paddingBottom: 'clamp(60px, 9vw, 105px)',
+        paddingTop: 'clamp(64px, 9vw, 112px)',
+        paddingBottom: 'clamp(64px, 9vw, 112px)',
         overflow: 'hidden',
       }}
     >
@@ -49,19 +48,25 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '48px',
-            alignItems: 'center',
+            display: 'flex',
+            flexDirection: 'column',
           }}
         >
-          {/* Main Editorial Typography & Action Column */}
-          <div style={{ maxWidth: '680px' }}>
-            {/* 1. Technical Metadata Header */}
-            <motion.div
-              variants={itemVariants}
-              style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}
-            >
+          {/* 1. Full-Width Editorial Masthead Bar */}
+          <motion.div
+            variants={itemVariants}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '12px',
+              paddingBottom: '18px',
+              marginBottom: '36px',
+              borderBottom: '1px solid var(--border-dark)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <span className="mono-tag" style={{ fontSize: '11px', color: 'var(--accent)', fontWeight: 600 }}>
                 COMPUTER TECHNOLOGY · DATA &amp; AI
               </span>
@@ -69,54 +74,81 @@ export default function Hero() {
               <span className="mono-tag" style={{ fontSize: '11px', color: 'var(--accent-subtle)' }}>
                 2026 EDITION
               </span>
-            </motion.div>
+            </div>
 
-            {/* 2. Editorial Headline */}
-            <motion.h1
-              variants={itemVariants}
-              className="serif-display"
-              style={{
-                fontSize: 'clamp(38px, 5.8vw, 76px)',
-                fontWeight: 400,
-                lineHeight: 1.08,
-                letterSpacing: '-0.02em',
-                color: 'var(--text-light)',
-                marginBottom: '24px',
-              }}
-            >
-              Turning fragmented datasets into{' '}
-              <em
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span
                 style={{
-                  fontStyle: 'italic',
-                  fontWeight: 300,
-                  color: 'var(--bg-surface)',
+                  width: '6px',
+                  height: '6px',
+                  borderRadius: '50%',
+                  backgroundColor: 'var(--accent)',
                   display: 'inline-block',
                 }}
-              >
-                decisive intelligence.
-              </em>
-            </motion.h1>
+                aria-hidden="true"
+              />
+              <span className="mono-tag" style={{ fontSize: '11px', color: 'var(--accent-subtle)' }}>
+                DATA ANALYTICS · MACHINE LEARNING
+              </span>
+            </div>
+          </motion.div>
 
-            {/* 3. Subtitle Description */}
-            <motion.p
-              variants={itemVariants}
+          {/* 2. Wide Editorial Headline */}
+          <motion.h1
+            variants={itemVariants}
+            className="serif-display"
+            style={{
+              fontSize: 'clamp(42px, 6.4vw, 84px)',
+              fontWeight: 400,
+              lineHeight: 1.05,
+              letterSpacing: '-0.025em',
+              color: 'var(--text-light)',
+              maxWidth: '980px',
+              marginBottom: '40px',
+            }}
+          >
+            Turning fragmented datasets into{' '}
+            <em
               style={{
-                fontSize: 'clamp(15px, 1.4vw, 18px)',
+                fontStyle: 'italic',
+                fontWeight: 300,
+                color: 'var(--bg-surface)',
+                display: 'inline-block',
+                borderBottom: '2px solid var(--accent)',
+                paddingBottom: '2px',
+              }}
+            >
+              decisive intelligence.
+            </em>
+          </motion.h1>
+
+          {/* 3. Anchored Split Footer: Narrative & Actions */}
+          <motion.div
+            variants={itemVariants}
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-end',
+              flexWrap: 'wrap',
+              gap: '32px',
+              paddingTop: '28px',
+              borderTop: '1px solid var(--border-dark)',
+            }}
+          >
+            <p
+              style={{
+                fontSize: 'clamp(15px, 1.35vw, 17.5px)',
                 color: 'var(--border-light)',
                 lineHeight: 1.65,
                 fontWeight: 400,
-                marginBottom: '32px',
-                maxWidth: '580px',
+                maxWidth: '560px',
+                margin: 0,
               }}
             >
               I design reproducible SQL pipelines, predictive risk algorithms, and GenAI-powered automation agents that bridge mathematical modeling with executive enterprise outcomes.
-            </motion.p>
+            </p>
 
-            {/* 4. Dual CTAs & Resume Button */}
-            <motion.div
-              variants={itemVariants}
-              style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center' }}
-            >
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
               <Magnetic strength={0.18}>
                 <a href="#projects" className="btn-editorial-primary" aria-label="Explore Selected Projects">
                   EXPLORE SELECTED WORK <ArrowDownRight size={15} />
@@ -141,125 +173,7 @@ export default function Hero() {
                   RESUME <Download size={14} />
                 </a>
               </Magnetic>
-            </motion.div>
-          </div>
-
-          {/* Minimalist Data Telemetry Card (Static once loaded) */}
-          <motion.div
-            variants={itemVariants}
-            style={{ maxWidth: '380px', justifySelf: 'end', width: '100%' }}
-          >
-            <TiltCard
-              maxTilt={4}
-              style={{
-                backgroundColor: 'var(--card-dark)',
-                border: '1px solid var(--border-dark)',
-                padding: '28px',
-                borderRadius: '2px',
-                boxShadow: '0 20px 48px rgba(0,0,0,0.4)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '20px',
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  borderBottom: '1px solid var(--border-dark)',
-                  paddingBottom: '12px',
-                }}
-              >
-                <span className="mono-tag" style={{ fontSize: '10px', color: 'var(--accent-subtle)' }}>
-                  TELEMETRY BENCHMARK (ILLUSTRATIVE)
-                </span>
-                <span
-                  style={{
-                    width: '8px',
-                    height: '8px',
-                    borderRadius: '50%',
-                    backgroundColor: 'var(--accent)',
-                    boxShadow: '0 0 6px var(--accent)',
-                  }}
-                  aria-label="Static Telemetry Signal"
-                />
-              </div>
-
-              <div>
-                <span
-                  className="mono-tag"
-                  style={{ fontSize: '10px', color: 'var(--accent-subtle)', display: 'block', marginBottom: '4px' }}
-                >
-                  PRIMARY SPECIALISATION
-                </span>
-                <strong
-                  className="serif-display"
-                  style={{ fontSize: '20px', fontWeight: 500, color: 'var(--text-light)', display: 'block' }}
-                >
-                  Data Analytics · Machine Learning
-                </strong>
-              </div>
-
-              <div
-                style={{
-                  borderTop: '1px solid var(--border-dark)',
-                  paddingTop: '16px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '8px',
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px' }} className="mono-tag">
-                  <span style={{ color: 'var(--accent-subtle)' }}>Benchmark Solvency Goal</span>
-                  <span style={{ color: 'var(--text-light)', fontWeight: 600 }}>94.7%</span>
-                </div>
-                <div style={{ height: '5px', backgroundColor: 'var(--bg-dark)', borderRadius: '2px', overflow: 'hidden' }}>
-                  <div
-                    style={{
-                      height: '100%',
-                      width: '94.7%',
-                      backgroundColor: 'var(--accent)',
-                      borderRadius: '2px',
-                    }}
-                  />
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px' }} className="mono-tag">
-                  <span style={{ color: 'var(--accent-subtle)' }}>Target Lineage Integrity</span>
-                  <span style={{ color: 'var(--text-light)', fontWeight: 600 }}>100%</span>
-                </div>
-                <div style={{ height: '5px', backgroundColor: 'var(--bg-dark)', borderRadius: '2px', overflow: 'hidden' }}>
-                  <div
-                    style={{
-                      height: '100%',
-                      width: '100%',
-                      backgroundColor: 'var(--accent-subtle)',
-                      borderRadius: '2px',
-                    }}
-                  />
-                </div>
-              </div>
-
-              <p
-                className="serif-display"
-                style={{
-                  fontStyle: 'italic',
-                  fontSize: '12px',
-                  color: 'var(--accent-subtle)',
-                  borderTop: '1px solid var(--border-dark)',
-                  paddingTop: '14px',
-                  lineHeight: 1.5,
-                }}
-              >
-                &ldquo;Analysis that makes the next best operational decision verifiable and obvious.&rdquo;
-              </p>
-              <span className="mono-tag" style={{ fontSize: '9px', color: 'var(--accent-subtle)', opacity: 0.75, display: 'block', marginTop: '-8px' }}>
-                * Illustrative engineering target specifications
-              </span>
-            </TiltCard>
+            </div>
           </motion.div>
         </motion.div>
       </div>

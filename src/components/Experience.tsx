@@ -25,7 +25,7 @@ const experiences: ExperienceItem[] = [
     company: 'Space Murak',
     role: 'Computer Graphic Designer',
     type: 'Part-Time / Remote',
-    period: 'March 2025 – Present',
+    period: 'March 2025 – Oct 2026',
     location: 'Remote',
     summary: 'Designs digital graphic assets and manages creative collateral, optimizing production workflows through systematic content performance analysis.',
     responsibilities: [
